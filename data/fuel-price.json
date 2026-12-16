@@ -1,10 +1,10 @@
 {
-  "median": 17.84,
-  "cheapest": 17.71,
-  "mostExpensive": 17.84,
-  "average": 17.83,
+  "median": 17.69,
+  "cheapest": 17.69,
+  "mostExpensive": 17.69,
+  "average": 17.69,
   "stationCount": 14,
-  "updatedAt": "2026-12-16T02:09:10Z",
+  "updatedAt": "2026-12-16T16:59:07Z",
   "source": "bensinpriser.nu",
   "commune": "goteborg"
 }
