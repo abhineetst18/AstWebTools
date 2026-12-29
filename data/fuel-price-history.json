@@ -1,0 +1,1322 @@
+[
+  {
+    "date": "2026-07-08",
+    "median": 14.21,
+    "cheapest": 14.11,
+    "mostExpensive": 14.59,
+    "average": 14.27,
+    "stationCount": 16
+  },
+  {
+    "date": "2026-07-09",
+    "median": 13.97,
+    "cheapest": 13.97,
+    "mostExpensive": 14.59,
+    "average": 14.1,
+    "stationCount": 16
+  },
+  {
+    "date": "2026-07-10",
+    "median": 14.67,
+    "cheapest": 14.39,
+    "mostExpensive": 14.84,
+    "average": 14.68,
+    "stationCount": 15
+  },
+  {
+    "date": "2026-07-11",
+    "median": 14.71,
+    "cheapest": 14.59,
+    "mostExpensive": 14.84,
+    "average": 14.75,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-07-12",
+    "median": 14.57,
+    "cheapest": 14.57,
+    "mostExpensive": 14.84,
+    "average": 14.62,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-07-13",
+    "median": 14.41,
+    "cheapest": 14.41,
+    "mostExpensive": 14.84,
+    "average": 14.47,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-07-14",
+    "median": 14.64,
+    "cheapest": 14.51,
+    "mostExpensive": 14.84,
+    "average": 14.64,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-07-15",
+    "median": 14.74,
+    "cheapest": 14.74,
+    "mostExpensive": 14.84,
+    "average": 14.75,
+    "stationCount": 15
+  },
+  {
+    "date": "2026-07-16",
+    "median": 15.19,
+    "cheapest": 14.74,
+    "mostExpensive": 15.19,
+    "average": 15.08,
+    "stationCount": 15
+  },
+  {
+    "date": "2026-07-17",
+    "median": 15.54,
+    "cheapest": 14.74,
+    "mostExpensive": 15.54,
+    "average": 15.39,
+    "stationCount": 15
+  },
+  {
+    "date": "2026-07-18",
+    "median": 15.57,
+    "cheapest": 14.74,
+    "mostExpensive": 15.69,
+    "average": 15.49,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-07-19",
+    "median": 15.37,
+    "cheapest": 15.37,
+    "mostExpensive": 15.69,
+    "average": 15.46,
+    "stationCount": 13
+  },
+  {
+    "date": "2026-07-20",
+    "median": 15.27,
+    "cheapest": 15.27,
+    "mostExpensive": 15.52,
+    "average": 15.32,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-07-21",
+    "median": 15.94,
+    "cheapest": 15.52,
+    "mostExpensive": 15.94,
+    "average": 15.91,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-07-22",
+    "median": 15.79,
+    "cheapest": 15.31,
+    "mostExpensive": 15.94,
+    "average": 15.67,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-07-23",
+    "median": 15.94,
+    "cheapest": 15.94,
+    "mostExpensive": 15.94,
+    "average": 15.94,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-07-24",
+    "median": 15.74,
+    "cheapest": 15.74,
+    "mostExpensive": 15.94,
+    "average": 15.75,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-07-25",
+    "median": 15.94,
+    "cheapest": 15.77,
+    "mostExpensive": 15.94,
+    "average": 15.93,
+    "stationCount": 15
+  },
+  {
+    "date": "2026-07-26",
+    "median": 15.71,
+    "cheapest": 15.71,
+    "mostExpensive": 15.94,
+    "average": 15.81,
+    "stationCount": 16
+  },
+  {
+    "date": "2026-07-27",
+    "median": 15.71,
+    "cheapest": 15.67,
+    "mostExpensive": 15.94,
+    "average": 15.74,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-07-28",
+    "median": 15.74,
+    "cheapest": 15.71,
+    "mostExpensive": 15.89,
+    "average": 15.76,
+    "stationCount": 16
+  },
+  {
+    "date": "2026-07-29",
+    "median": 15.31,
+    "cheapest": 15.31,
+    "mostExpensive": 15.89,
+    "average": 15.46,
+    "stationCount": 15
+  },
+  {
+    "date": "2026-07-30",
+    "median": 15.21,
+    "cheapest": 15.21,
+    "mostExpensive": 15.49,
+    "average": 15.3,
+    "stationCount": 12
+  },
+  {
+    "date": "2026-07-31",
+    "median": 15.49,
+    "cheapest": 15.49,
+    "mostExpensive": 15.89,
+    "average": 15.55,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-08-01",
+    "median": 15.29,
+    "cheapest": 15.29,
+    "mostExpensive": 15.89,
+    "average": 15.4,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-08-02",
+    "median": 15.21,
+    "cheapest": 15.21,
+    "mostExpensive": 15.89,
+    "average": 15.3,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-08-03",
+    "median": 15.11,
+    "cheapest": 15.11,
+    "mostExpensive": 15.49,
+    "average": 15.17,
+    "stationCount": 13
+  },
+  {
+    "date": "2026-08-04",
+    "median": 15.24,
+    "cheapest": 15.24,
+    "mostExpensive": 15.24,
+    "average": 15.24,
+    "stationCount": 13
+  },
+  {
+    "date": "2026-08-05",
+    "median": 14.69,
+    "cheapest": 14.69,
+    "mostExpensive": 15.24,
+    "average": 14.73,
+    "stationCount": 13
+  },
+  {
+    "date": "2026-08-06",
+    "median": 13.91,
+    "cheapest": 13.91,
+    "mostExpensive": 15.04,
+    "average": 14.03,
+    "stationCount": 16
+  },
+  {
+    "date": "2026-08-07",
+    "median": 13.79,
+    "cheapest": 13.74,
+    "mostExpensive": 14.04,
+    "average": 13.82,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-08-08",
+    "median": 14.19,
+    "cheapest": 13.79,
+    "mostExpensive": 14.19,
+    "average": 14.13,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-08-09",
+    "median": 13.97,
+    "cheapest": 13.79,
+    "mostExpensive": 13.97,
+    "average": 13.96,
+    "stationCount": 15
+  },
+  {
+    "date": "2026-08-10",
+    "median": 13.84,
+    "cheapest": 13.84,
+    "mostExpensive": 13.97,
+    "average": 13.87,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-08-11",
+    "median": 14.54,
+    "cheapest": 13.97,
+    "mostExpensive": 14.54,
+    "average": 14.5,
+    "stationCount": 15
+  },
+  {
+    "date": "2026-08-12",
+    "median": 15.04,
+    "cheapest": 15.04,
+    "mostExpensive": 15.04,
+    "average": 15.04,
+    "stationCount": 15
+  },
+  {
+    "date": "2026-08-13",
+    "median": 15.24,
+    "cheapest": 15.04,
+    "mostExpensive": 15.24,
+    "average": 15.23,
+    "stationCount": 15
+  },
+  {
+    "date": "2026-08-14",
+    "median": 14.99,
+    "cheapest": 14.99,
+    "mostExpensive": 15.24,
+    "average": 15.09,
+    "stationCount": 15
+  },
+  {
+    "date": "2026-08-15",
+    "median": 15.11,
+    "cheapest": 15.11,
+    "mostExpensive": 15.39,
+    "average": 15.22,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-08-16",
+    "median": 14.91,
+    "cheapest": 14.91,
+    "mostExpensive": 15.39,
+    "average": 15.01,
+    "stationCount": 13
+  },
+  {
+    "date": "2026-08-17",
+    "median": 14.79,
+    "cheapest": 14.79,
+    "mostExpensive": 15.39,
+    "average": 14.93,
+    "stationCount": 13
+  },
+  {
+    "date": "2026-08-18",
+    "median": 15.54,
+    "cheapest": 15.54,
+    "mostExpensive": 15.54,
+    "average": 15.54,
+    "stationCount": 12
+  },
+  {
+    "date": "2026-08-19",
+    "median": 15.26,
+    "cheapest": 15.17,
+    "mostExpensive": 15.39,
+    "average": 15.28,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-08-20",
+    "median": 15.525,
+    "cheapest": 15.39,
+    "mostExpensive": 15.64,
+    "average": 15.52,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-08-21",
+    "median": 15.37,
+    "cheapest": 15.33,
+    "mostExpensive": 15.64,
+    "average": 15.38,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-08-22",
+    "median": 15.715,
+    "cheapest": 15.59,
+    "mostExpensive": 15.79,
+    "average": 15.69,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-08-23",
+    "median": 15.59,
+    "cheapest": 15.55,
+    "mostExpensive": 15.69,
+    "average": 15.6,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-08-24",
+    "median": 15.51,
+    "cheapest": 15.49,
+    "mostExpensive": 15.55,
+    "average": 15.53,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-08-25",
+    "median": 15.99,
+    "cheapest": 15.97,
+    "mostExpensive": 15.99,
+    "average": 15.98,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-08-26",
+    "median": 15.79,
+    "cheapest": 15.79,
+    "mostExpensive": 15.79,
+    "average": 15.79,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-08-27",
+    "median": 15.79,
+    "cheapest": 15.77,
+    "mostExpensive": 15.79,
+    "average": 15.79,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-08-28",
+    "median": 16.24,
+    "cheapest": 15.97,
+    "mostExpensive": 16.24,
+    "average": 16.11,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-08-29",
+    "median": 16.05,
+    "cheapest": 15.95,
+    "mostExpensive": 16.24,
+    "average": 16.01,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-08-30",
+    "median": 15.95,
+    "cheapest": 15.91,
+    "mostExpensive": 16.05,
+    "average": 15.97,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-08-31",
+    "median": 16.64,
+    "cheapest": 16.64,
+    "mostExpensive": 16.64,
+    "average": 16.64,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-09-01",
+    "median": 16.64,
+    "cheapest": 16.51,
+    "mostExpensive": 16.64,
+    "average": 16.58,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-09-02",
+    "median": 16.94,
+    "cheapest": 16.94,
+    "mostExpensive": 16.94,
+    "average": 16.94,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-09-03",
+    "median": 17.64,
+    "cheapest": 16.94,
+    "mostExpensive": 17.64,
+    "average": 17.6,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-09-04",
+    "median": 17.64,
+    "cheapest": 17.64,
+    "mostExpensive": 17.64,
+    "average": 17.64,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-09-05",
+    "median": 17.64,
+    "cheapest": 17.41,
+    "mostExpensive": 17.64,
+    "average": 17.54,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-09-06",
+    "median": 17.51,
+    "cheapest": 17.34,
+    "mostExpensive": 17.64,
+    "average": 17.46,
+    "stationCount": 20
+  },
+  {
+    "date": "2026-09-07",
+    "median": 17.34,
+    "cheapest": 17.34,
+    "mostExpensive": 17.64,
+    "average": 17.37,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-09-08",
+    "median": 17.14,
+    "cheapest": 17.14,
+    "mostExpensive": 17.64,
+    "average": 17.19,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-09-09",
+    "median": 17.04,
+    "cheapest": 17.04,
+    "mostExpensive": 17.04,
+    "average": 17.04,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-09-10",
+    "median": 16.54,
+    "cheapest": 16.54,
+    "mostExpensive": 16.54,
+    "average": 16.54,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-09-11",
+    "median": 16.94,
+    "cheapest": 16.94,
+    "mostExpensive": 16.94,
+    "average": 16.94,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-09-12",
+    "median": 16.94,
+    "cheapest": 16.77,
+    "mostExpensive": 16.94,
+    "average": 16.86,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-09-13",
+    "median": 16.71,
+    "cheapest": 16.71,
+    "mostExpensive": 16.94,
+    "average": 16.78,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-09-14",
+    "median": 16.71,
+    "cheapest": 16.67,
+    "mostExpensive": 16.77,
+    "average": 16.7,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-09-15",
+    "median": 18.29,
+    "cheapest": 16.77,
+    "mostExpensive": 18.65,
+    "average": 18.22,
+    "stationCount": 20
+  },
+  {
+    "date": "2026-09-16",
+    "median": 18.29,
+    "cheapest": 17.97,
+    "mostExpensive": 18.65,
+    "average": 18.31,
+    "stationCount": 20
+  },
+  {
+    "date": "2026-09-17",
+    "median": 17.49,
+    "cheapest": 17.49,
+    "mostExpensive": 18.65,
+    "average": 17.63,
+    "stationCount": 20
+  },
+  {
+    "date": "2026-09-18",
+    "median": 17.49,
+    "cheapest": 17.21,
+    "mostExpensive": 17.97,
+    "average": 17.39,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-09-19",
+    "median": 17.49,
+    "cheapest": 16.93,
+    "mostExpensive": 17.49,
+    "average": 17.34,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-09-20",
+    "median": 17.41,
+    "cheapest": 16.93,
+    "mostExpensive": 17.49,
+    "average": 17.34,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-09-21",
+    "median": 17.49,
+    "cheapest": 17.17,
+    "mostExpensive": 17.49,
+    "average": 17.47,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-09-22",
+    "median": 17.24,
+    "cheapest": 17.24,
+    "mostExpensive": 17.49,
+    "average": 17.27,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-09-23",
+    "median": 17.24,
+    "cheapest": 16.91,
+    "mostExpensive": 17.49,
+    "average": 17.12,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-09-24",
+    "median": 17.49,
+    "cheapest": 17.49,
+    "mostExpensive": 17.49,
+    "average": 17.49,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-09-25",
+    "median": 18.04,
+    "cheapest": 17.27,
+    "mostExpensive": 18.04,
+    "average": 17.93,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-09-26",
+    "median": 18.04,
+    "cheapest": 17.91,
+    "mostExpensive": 18.1,
+    "average": 17.99,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-09-27",
+    "median": 18.04,
+    "cheapest": 17.75,
+    "mostExpensive": 18.1,
+    "average": 17.92,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-09-28",
+    "median": 17.39,
+    "cheapest": 17.39,
+    "mostExpensive": 18.1,
+    "average": 17.55,
+    "stationCount": 23
+  },
+  {
+    "date": "2026-09-29",
+    "median": 16.74,
+    "cheapest": 16.74,
+    "mostExpensive": 18.06,
+    "average": 16.99,
+    "stationCount": 22
+  },
+  {
+    "date": "2026-09-30",
+    "median": 16.74,
+    "cheapest": 16.57,
+    "mostExpensive": 18.06,
+    "average": 16.9,
+    "stationCount": 25
+  },
+  {
+    "date": "2026-10-01",
+    "median": 18.34,
+    "cheapest": 16.57,
+    "mostExpensive": 18.34,
+    "average": 18.06,
+    "stationCount": 21
+  },
+  {
+    "date": "2026-10-02",
+    "median": 18.64,
+    "cheapest": 16.57,
+    "mostExpensive": 18.64,
+    "average": 18.36,
+    "stationCount": 21
+  },
+  {
+    "date": "2026-10-03",
+    "median": 18.37,
+    "cheapest": 16.74,
+    "mostExpensive": 18.64,
+    "average": 18.37,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-10-04",
+    "median": 18.355,
+    "cheapest": 18.31,
+    "mostExpensive": 18.64,
+    "average": 18.36,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-10-05",
+    "median": 18.39,
+    "cheapest": 18.39,
+    "mostExpensive": 18.39,
+    "average": 18.39,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-10-06",
+    "median": 18.64,
+    "cheapest": 18.64,
+    "mostExpensive": 18.64,
+    "average": 18.64,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-10-07",
+    "median": 18.49,
+    "cheapest": 18.49,
+    "mostExpensive": 18.49,
+    "average": 18.49,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-10-08",
+    "median": 18.74,
+    "cheapest": 18.74,
+    "mostExpensive": 18.74,
+    "average": 18.74,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-10-09",
+    "median": 18.84,
+    "cheapest": 18.84,
+    "mostExpensive": 18.84,
+    "average": 18.84,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-10-10",
+    "median": 18.84,
+    "cheapest": 18.67,
+    "mostExpensive": 18.84,
+    "average": 18.76,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-10-11",
+    "median": 18.67,
+    "cheapest": 18.61,
+    "mostExpensive": 18.84,
+    "average": 18.65,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-10-12",
+    "median": 19.14,
+    "cheapest": 19.14,
+    "mostExpensive": 19.14,
+    "average": 19.14,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-10-13",
+    "median": 19.29,
+    "cheapest": 19.14,
+    "mostExpensive": 19.52,
+    "average": 19.29,
+    "stationCount": 20
+  },
+  {
+    "date": "2026-10-14",
+    "median": 18.49,
+    "cheapest": 18.49,
+    "mostExpensive": 19.52,
+    "average": 18.61,
+    "stationCount": 20
+  },
+  {
+    "date": "2026-10-15",
+    "median": 18.14,
+    "cheapest": 18.14,
+    "mostExpensive": 19.52,
+    "average": 18.27,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-10-16",
+    "median": 18.04,
+    "cheapest": 18.04,
+    "mostExpensive": 18.14,
+    "average": 18.05,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-10-17",
+    "median": 17.77,
+    "cheapest": 17.77,
+    "mostExpensive": 18.14,
+    "average": 17.89,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-10-18",
+    "median": 17.71,
+    "cheapest": 17.71,
+    "mostExpensive": 18.14,
+    "average": 17.76,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-10-19",
+    "median": 17.69,
+    "cheapest": 17.67,
+    "mostExpensive": 20.26,
+    "average": 17.83,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-10-20",
+    "median": 17.79,
+    "cheapest": 17.79,
+    "mostExpensive": 20.26,
+    "average": 17.93,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-10-21",
+    "median": 17.34,
+    "cheapest": 17.34,
+    "mostExpensive": 20.26,
+    "average": 17.5,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-10-22",
+    "median": 16.99,
+    "cheapest": 16.99,
+    "mostExpensive": 17.09,
+    "average": 17.0,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-10-23",
+    "median": 17.24,
+    "cheapest": 17.09,
+    "mostExpensive": 17.24,
+    "average": 17.23,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-10-24",
+    "median": 17.24,
+    "cheapest": 16.94,
+    "mostExpensive": 17.24,
+    "average": 17.11,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-10-25",
+    "median": 16.79,
+    "cheapest": 16.61,
+    "mostExpensive": 17.24,
+    "average": 16.77,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-10-26",
+    "median": 17.64,
+    "cheapest": 16.57,
+    "mostExpensive": 17.64,
+    "average": 17.58,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-10-27",
+    "median": 17.39,
+    "cheapest": 17.39,
+    "mostExpensive": 17.64,
+    "average": 17.4,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-10-28",
+    "median": 17.09,
+    "cheapest": 17.09,
+    "mostExpensive": 17.64,
+    "average": 17.15,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-10-29",
+    "median": 17.19,
+    "cheapest": 16.29,
+    "mostExpensive": 17.64,
+    "average": 17.08,
+    "stationCount": 21
+  },
+  {
+    "date": "2026-10-30",
+    "median": 16.84,
+    "cheapest": 16.29,
+    "mostExpensive": 16.84,
+    "average": 16.76,
+    "stationCount": 20
+  },
+  {
+    "date": "2026-10-31",
+    "median": 16.755000000000003,
+    "cheapest": 16.29,
+    "mostExpensive": 16.84,
+    "average": 16.72,
+    "stationCount": 20
+  },
+  {
+    "date": "2026-11-01",
+    "median": 16.61,
+    "cheapest": 16.44,
+    "mostExpensive": 16.84,
+    "average": 16.6,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-11-02",
+    "median": 16.99,
+    "cheapest": 16.99,
+    "mostExpensive": 16.99,
+    "average": 16.99,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-11-03",
+    "median": 16.04,
+    "cheapest": 16.04,
+    "mostExpensive": 16.04,
+    "average": 16.04,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-11-04",
+    "median": 16.04,
+    "cheapest": 15.91,
+    "mostExpensive": 16.04,
+    "average": 15.98,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-11-05",
+    "median": 15.64,
+    "cheapest": 15.64,
+    "mostExpensive": 16.04,
+    "average": 15.66,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-11-06",
+    "median": 15.64,
+    "cheapest": 15.47,
+    "mostExpensive": 16.04,
+    "average": 15.65,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-11-07",
+    "median": 15.37,
+    "cheapest": 15.37,
+    "mostExpensive": 15.64,
+    "average": 15.49,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-11-08",
+    "median": 15.37,
+    "cheapest": 15.31,
+    "mostExpensive": 15.37,
+    "average": 15.34,
+    "stationCount": 17
+  },
+  {
+    "date": "2026-11-09",
+    "median": 15.74,
+    "cheapest": 15.27,
+    "mostExpensive": 15.74,
+    "average": 15.71,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-11-10",
+    "median": 15.74,
+    "cheapest": 15.27,
+    "mostExpensive": 15.74,
+    "average": 15.71,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-11-11",
+    "median": 15.49,
+    "cheapest": 15.27,
+    "mostExpensive": 15.49,
+    "average": 15.48,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-11-12",
+    "median": 15.49,
+    "cheapest": 15.49,
+    "mostExpensive": 15.5,
+    "average": 15.49,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-11-13",
+    "median": 15.49,
+    "cheapest": 15.49,
+    "mostExpensive": 15.5,
+    "average": 15.49,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-11-14",
+    "median": 15.49,
+    "cheapest": 15.17,
+    "mostExpensive": 15.5,
+    "average": 15.36,
+    "stationCount": 18
+  },
+  {
+    "date": "2026-11-15",
+    "median": 15.27,
+    "cheapest": 15.17,
+    "mostExpensive": 15.49,
+    "average": 15.34,
+    "stationCount": 19
+  },
+  {
+    "date": "2026-11-16",
+    "median": 15.64,
+    "cheapest": 15.16,
+    "mostExpensive": 15.64,
+    "average": 15.55,
+    "stationCount": 20
+  },
+  {
+    "date": "2026-11-24",
+    "median": 14.89,
+    "cheapest": 14.85,
+    "mostExpensive": 14.89,
+    "average": 14.89,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-11-25",
+    "median": 14.74,
+    "cheapest": 14.74,
+    "mostExpensive": 14.74,
+    "average": 14.74,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-11-26",
+    "median": 14.74,
+    "cheapest": 13.74,
+    "mostExpensive": 14.74,
+    "average": 14.67,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-11-27",
+    "median": 14.51,
+    "cheapest": 14.51,
+    "mostExpensive": 14.61,
+    "average": 14.55,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-11-28",
+    "median": 14.41,
+    "cheapest": 14.41,
+    "mostExpensive": 14.61,
+    "average": 14.47,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-11-29",
+    "median": 14.37,
+    "cheapest": 14.37,
+    "mostExpensive": 14.61,
+    "average": 14.44,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-11-30",
+    "median": 14.99,
+    "cheapest": 14.51,
+    "mostExpensive": 14.99,
+    "average": 14.93,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-02",
+    "median": 17.99,
+    "cheapest": 14.61,
+    "mostExpensive": 17.99,
+    "average": 17.75,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-03",
+    "median": 18.19,
+    "cheapest": 18.19,
+    "mostExpensive": 18.19,
+    "average": 18.19,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-04",
+    "median": 18.24,
+    "cheapest": 18.24,
+    "mostExpensive": 18.24,
+    "average": 18.24,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-05",
+    "median": 17.99,
+    "cheapest": 17.64,
+    "mostExpensive": 17.99,
+    "average": 17.96,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-06",
+    "median": 17.99,
+    "cheapest": 17.64,
+    "mostExpensive": 17.99,
+    "average": 17.96,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-07",
+    "median": 18.09,
+    "cheapest": 17.6,
+    "mostExpensive": 18.09,
+    "average": 17.98,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-08",
+    "median": 18.09,
+    "cheapest": 18.09,
+    "mostExpensive": 18.09,
+    "average": 18.09,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-09",
+    "median": 17.97,
+    "cheapest": 17.97,
+    "mostExpensive": 18.09,
+    "average": 18.0,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-10",
+    "median": 17.91,
+    "cheapest": 17.87,
+    "mostExpensive": 17.94,
+    "average": 17.92,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-12",
+    "median": 17.79,
+    "cheapest": 17.77,
+    "mostExpensive": 18.09,
+    "average": 17.9,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-13",
+    "median": 17.77,
+    "cheapest": 17.75,
+    "mostExpensive": 17.77,
+    "average": 17.77,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-15",
+    "median": 17.75,
+    "cheapest": 17.59,
+    "mostExpensive": 17.75,
+    "average": 17.74,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-16",
+    "median": 17.69,
+    "cheapest": 17.69,
+    "mostExpensive": 17.69,
+    "average": 17.69,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-17",
+    "median": 17.94,
+    "cheapest": 17.94,
+    "mostExpensive": 17.94,
+    "average": 17.94,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-18",
+    "median": 18.14,
+    "cheapest": 17.84,
+    "mostExpensive": 18.14,
+    "average": 18.11,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-19",
+    "median": 18.14,
+    "cheapest": 17.84,
+    "mostExpensive": 18.14,
+    "average": 18.08,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-20",
+    "median": 17.79,
+    "cheapest": 17.79,
+    "mostExpensive": 17.79,
+    "average": 17.79,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-21",
+    "median": 18.14,
+    "cheapest": 18.14,
+    "mostExpensive": 18.14,
+    "average": 18.14,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-22",
+    "median": 17.99,
+    "cheapest": 17.99,
+    "mostExpensive": 17.99,
+    "average": 17.99,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-23",
+    "median": 18.09,
+    "cheapest": 17.99,
+    "mostExpensive": 18.09,
+    "average": 18.08,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-24",
+    "median": 18.09,
+    "cheapest": 17.71,
+    "mostExpensive": 18.09,
+    "average": 18.01,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-25",
+    "median": 17.71,
+    "cheapest": 17.69,
+    "mostExpensive": 17.71,
+    "average": 17.71,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-26",
+    "median": 17.69,
+    "cheapest": 17.67,
+    "mostExpensive": 17.69,
+    "average": 17.69,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-27",
+    "median": 17.67,
+    "cheapest": 17.67,
+    "mostExpensive": 17.69,
+    "average": 17.68,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-28",
+    "median": 18.09,
+    "cheapest": 18.09,
+    "mostExpensive": 18.09,
+    "average": 18.09,
+    "stationCount": 14
+  },
+  {
+    "date": "2026-12-29",
+    "median": 18.09,
+    "cheapest": 18.09,
+    "mostExpensive": 18.09,
+    "average": 18.09,
+    "stationCount": 14
+  }
+]

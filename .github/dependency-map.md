@@ -10,7 +10,14 @@ Static PWA ("My Tools"), no build step. Served as-is; `sw.js` caches the app she
 | `js/app.js` | View routing (`VIEWS`), theme toggle | `index.html` |
 | `js/phev.js` | PHEV cost calculator | `index.html`; imports `csv-parser.js`; fetches `data/fuel-price.json` |
 | `js/csv-parser.js` | Volvo trip CSV parsing | `phev.js` |
-| `data/fuel-price.json` | Göteborg 95 E10 snapshot; the daily `update-fuel-price.yml` workflow reads exact prices from the public Göteborg station listing via `scripts/update_fuel_price.py`. The map feed only exposes price tiers. | `phev.js` (network-first in `sw.js`) |
+| `js/fuel-history.js` | Fuel price history chart; fetches `data/fuel-price-history.json` | `index.html` (`#view-phev`) |
+| `data/fuel-price.json` | Göteborg 95 E10 snapshot; the `Publish AstWebTools` workflow (`.github/workflows/update-fuel-price.yml`) reads exact prices from the public Göteborg station listing via `scripts/update_fuel_price.py`, upserts daily history, commits both data files, and stages both in the Pages artifact. It runs on two daily schedules under the `fuel-price` concurrency group and rebases before pushing. The map feed only exposes price tiers. | `phev.js` (network-first in `sw.js`) |
+| `data/fuel-price-history.json` | Sorted array of unique daily `{date YYYY-MM-DD Stockholm day, median, cheapest, mostExpensive, average, stationCount}` entries; same-day entries are replaced by the latest price snapshot. | `js/fuel-history.js` (network-first in `sw.js`); `Publish AstWebTools` artifact |
+| `scripts/backfill-fuel-history.py` | Rebuilds history from the Git history of `data/fuel-price.json` (e.g. `--ref origin/main`) | CLI |
+| `js/banana-cake.js` | Banana cake formulation, recipe text, consistency check | `index.html`, tests |
+| `sw.js` | Cache-first app shell (`mytools-v12`, `SHELL`); network-first `/data/` with cached fallback | browser |
+| `tests/banana-cake.test.mjs` | `node --test tests/*.test.mjs` acceptance tests | — |
+| `tests/fuel-history.test.mjs` | Fuel history date-range, gap, and chart behavior tests | `node --test tests/*.test.mjs` |
 
 ### GitHub Pages
 
@@ -21,17 +28,25 @@ deployment job publishes the artifact and checks that the public snapshot matche
 it. No personal access token is required. If branch rules reject the workflow's
 snapshot commit, review the run's push error before changing any branch rules.
 
+The published artifact contains `index.html`, `manifest.json`, `sw.js`, `icon.svg`,
+all files under `js/`, and both `data/fuel-price.json` and
+`data/fuel-price-history.json`.
+
 The calculator labels snapshots at least 48 hours old as stale and does not
 apply them automatically. Manually entered prices survive reloads; use the fuel
 refresh button to replace one with the station snapshot. When the request fails,
 the service worker can reuse one previously downloaded snapshot.
 Trip-log imports prefill the electric-share slider; the calculator uses the
 slider value if the user later adjusts it.
-| `js/banana-cake.js` | Banana cake formulation, recipe text, consistency check | `index.html`, tests |
-| `sw.js` | Cache-first app shell (`SHELL`), network-first `/data/` | browser |
-| `tests/banana-cake.test.mjs` | `node --test tests/*.test.mjs` acceptance tests | — |
 
-**Mutation trigger:** changing or adding any shell JS file requires updating `SHELL` and bumping `CACHE` in `sw.js`, otherwise installed PWAs keep serving the old file.
+**Mutation trigger:** changing or adding any shell JS file requires updating `SHELL` and bumping `CACHE` in `sw.js` (currently `mytools-v12`), otherwise installed PWAs keep serving the old file.
+
+## Fuel history contracts
+
+- Week is the trailing 7 Stockholm calendar days inclusive; Month is the trailing 30 Stockholm calendar days inclusive; All has no date bounds; Custom validates ISO dates and requires `from <= to`.
+- Missing calendar days break the median line; no line is drawn across gaps.
+- The range selection is written to `localStorage` under `mytools_fuelhistory_v1`, but each page open defaults the active preset to Week (saved presets are ignored); previously saved custom `from`/`to` dates are retained for reuse.
+- The history JSON schema is consumed by `js/fuel-history.js`; changing `data/fuel-price-history.json` without updating that module breaks the consumer.
 
 ## Banana cake contracts
 
@@ -39,4 +54,8 @@ slider value if the user later adjusts it.
 - Spoon measures round to ⅛ tsp (`formatTsp`).
 - `bananaCondition` (`normal` | `wet`) **never changes the calculated flour**. `wet` only adds a warning that cites the one observed 200 g wet-banana bake (+30 g, 125 → 155 g) as an example, not a rule.
 - Every generated method contains the `CONSISTENCY CHECK (mandatory, before baking)` step, before `Bake at…`. The tests assert this.
-- No bake history is stored. UI state only: `localStorage['mytools_bananacake_v1']` (inputs, incl. `bananaCondition`).
+- No bake history is stored. UI state only: `localStorage['mytools_bananacake_v1']` (inputs, including `bananaCondition`, `bananaState` (`fresh` | `frozen`) and `vanillaType` (`essence` | `sugar`)).
+- Displayed ingredient, method, and moisture-note gram/ml quantities of 20 or more are rounded to the nearest 5 at presentation; quantities below 20 retain nearest-1 precision. The entered banana weight is not rounded. Presentation rounding does not feed back into calculations; spoon measures retain ⅛-tsp rounding. `ANCHORS` are unchanged.
+- UI state under `localStorage['mytools_bananacake_v1']` now also includes `bananaState` (`fresh` | `frozen`, default `fresh`) and `vanillaType` (`essence` | `sugar`, default `sugar`). Legacy saved objects merge `DEFAULTS`, so missing fields receive defaults. Frozen state adds method guidance only and does not change calculated flour or milk; `bananaCondition` remains independent and `wet` never changes calculated flour.
+- Vanilla sugar uses 2 tsp per 1 tsp vanilla essence and about 4 g per teaspoon; it is mixed with dry ingredients and its weight is deducted from granulated sugar. Vanilla essence is mixed with wet ingredients and does not reduce granulated sugar.
+- `STANDARD_LOAF_PAN` documents an approximate 1.5 L / 23 × 13 cm pan and a ⅔ fill limit; capacity warnings use an approximate batter mass-to-volume estimate and suggest muffins for the remainder or the round pan. Loaf guidance uses the same temperature with longer bake ranges and centre-skewer/foil guidance.

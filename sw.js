@@ -3,11 +3,11 @@
  * App shell: versioned precache with background refresh. Fuel snapshot: network first.
  */
 
-const CACHE = 'mytools-v11';
-// Worker version changes clear old caches. One fuel snapshot (at most 16 KiB)
-// replaces the previous one after each successful download.
-const SHELL = ['./', './js/app.js', './js/phev.js', './js/banana-cake.js', './js/csv-parser.js', './manifest.json', './icon.svg'];
+const CACHE = 'mytools-v12';
+// Worker version changes clear old caches. Shell files are refreshed in the background.
+const SHELL = ['./', './js/app.js', './js/phev.js', './js/banana-cake.js', './js/fuel-history.js', './js/csv-parser.js', './manifest.json', './icon.svg'];
 const FUEL_URL = new URL('./data/fuel-price.json', self.registration.scope);
+const DATA_URL = new URL('./data/', self.registration.scope);
 const MAX_FUEL_BYTES = 16 * 1024;
 const SHELL_URLS = SHELL.map(path => new URL(path, self.registration.scope).href);
 
@@ -64,6 +64,29 @@ async function fetchFuel(request) {
   return response ?? Response.error();
 }
 
+async function fetchData(request) {
+  try {
+    const response = await fetch(request);
+    if (response.ok) {
+      try {
+        await (await caches.open(CACHE)).put(request, response.clone());
+      } catch (error) {
+        console.warn('Could not cache a data response', error);
+      }
+    }
+    return response;
+  } catch (error) {
+    console.warn('Data request failed', error);
+    try {
+      const cached = await (await caches.open(CACHE)).match(request);
+      return cached ?? Response.error();
+    } catch (cacheError) {
+      console.warn('Could not read a cached data response', cacheError);
+      return Response.error();
+    }
+  }
+}
+
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
 
@@ -71,6 +94,11 @@ self.addEventListener('fetch', e => {
 
   if (url.origin === FUEL_URL.origin && url.pathname === FUEL_URL.pathname) {
     e.respondWith(fetchFuel(e.request));
+    return;
+  }
+
+  if (url.origin === DATA_URL.origin && url.pathname.startsWith(DATA_URL.pathname)) {
+    e.respondWith(fetchData(e.request));
     return;
   }
 

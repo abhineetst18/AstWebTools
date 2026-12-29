@@ -5,10 +5,11 @@ on:
     branches: [main]
   schedule:
     - cron: '0 6 * * *'   # 07:00 Stockholm in winter, 08:00 in summer
+    - cron: '0 14 * * *'  # 15:00 Stockholm in winter, 16:00 in summer
   workflow_dispatch:
 
 concurrency:
-  group: pages
+  group: fuel-price
   cancel-in-progress: false
 
 jobs:
@@ -44,16 +45,93 @@ jobs:
             --output "$RUNNER_TEMP/goteborg-fuel-prices.html"
           python3 scripts/update_fuel_price.py "$RUNNER_TEMP/goteborg-fuel-prices.html"
 
+      - name: Upsert daily fuel price history
+        run: |
+          python3 << 'PYEOF'
+          import json
+          import math
+          from datetime import date, datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          history_path = Path('data/fuel-price-history.json')
+          price = json.loads(Path('data/fuel-price.json').read_text(encoding='utf-8'))
+          if not isinstance(price, dict):
+              raise ValueError('fuel-price.json must contain an object')
+          updated_at_text = price.get('updatedAt')
+          if not isinstance(updated_at_text, str):
+              raise ValueError('fuel-price.json updatedAt must be a string')
+          updated_at = datetime.fromisoformat(updated_at_text.replace('Z', '+00:00'))
+          if updated_at.tzinfo is None:
+              raise ValueError('fuel-price.json updatedAt must include a timezone')
+          day = updated_at.astimezone(ZoneInfo('Europe/Stockholm')).date().isoformat()
+          fields = ('median', 'cheapest', 'mostExpensive', 'average', 'stationCount')
+
+          def validate_entry(entry):
+              if not isinstance(entry, dict):
+                  raise ValueError('fuel-price-history.json contains a non-object entry')
+              raw_day = entry.get('date')
+              if not isinstance(raw_day, str):
+                  raise ValueError('fuel-price-history.json entry date must be a string')
+              try:
+                  parsed_day = date.fromisoformat(raw_day)
+              except ValueError as error:
+                  raise ValueError('fuel-price-history.json contains an invalid date') from error
+              if parsed_day.isoformat() != raw_day:
+                  raise ValueError('fuel-price-history.json contains a non-ISO date')
+
+              normalized = {'date': raw_day}
+              for field in fields:
+                  value = entry.get(field)
+                  if field == 'stationCount':
+                      valid = type(value) is int and value >= 0
+                  else:
+                      valid = (
+                          type(value) in (int, float)
+                          and value >= 0
+                          and (type(value) is int or math.isfinite(value))
+                      )
+                  if not valid:
+                      raise ValueError(f'fuel-price-history.json contains an invalid {field}')
+                  normalized[field] = value
+              return raw_day, normalized
+
+          entry = {'date': day, **{field: price.get(field) for field in fields}}
+          validate_entry(entry)
+
+          if history_path.exists():
+              history = json.loads(history_path.read_text(encoding='utf-8'))
+              if not isinstance(history, list):
+                  raise ValueError('fuel-price-history.json must contain an array')
+          else:
+              history = []
+
+          by_date = {}
+          for old_entry in history:
+              old_day, normalized = validate_entry(old_entry)
+              by_date[old_day] = normalized
+
+          _, entry = validate_entry(entry)
+          by_date[day] = entry
+          history = [by_date[key] for key in sorted(by_date)]
+          history_path.write_text(
+              json.dumps(history, indent=2, ensure_ascii=False, allow_nan=False) + '\n',
+              encoding='utf-8',
+          )
+          print(f"Upserted {day}; {len(history)} daily fuel-price records")
+          PYEOF
+
       - name: Commit updated fuel price
         if: github.event_name != 'push'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/fuel-price.json
+          git add data/fuel-price.json data/fuel-price-history.json
           if git diff --cached --quiet; then
-            echo "No price change — skipping commit"
+            echo "No price or history change — skipping commit"
           else
             git commit -m "data: update Göteborg 95 E10 price ($(date -u +%Y-%m-%d))"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
 
@@ -64,7 +142,7 @@ jobs:
           mkdir -p "$site/data"
           cp index.html manifest.json sw.js icon.svg "$site/"
           cp -r js "$site/"
-          cp data/fuel-price.json "$site/data/"
+          cp data/fuel-price.json data/fuel-price-history.json "$site/data/"
           echo "snapshot-sha=$(sha256sum "$site/data/fuel-price.json" | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-pages-artifact@v5
