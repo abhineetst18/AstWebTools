@@ -15,9 +15,10 @@ Static PWA ("My Tools"), no build step. Served as-is; `sw.js` caches the app she
 | `data/fuel-price-history.json` | Sorted array of unique daily `{date YYYY-MM-DD Stockholm day, median, cheapest, mostExpensive, average, stationCount}` entries; same-day entries are replaced by the latest price snapshot. | `js/fuel-history.js` (network-first in `sw.js`); `Publish AstWebTools` artifact |
 | `scripts/backfill-fuel-history.py` | Rebuilds history from the Git history of `data/fuel-price.json` (e.g. `--ref origin/main`) | CLI |
 | `js/banana-cake.js` | Banana cake formulation, recipe text, consistency check | `index.html`, tests |
-| `sw.js` | Cache-first app shell (`mytools-v13`, `SHELL`); network-first `/data/` with cached fallback | browser |
+| `sw.js` | Cache-first app shell (`mytools-v14`, `SHELL`); network-first `/data/` with cached fallback | browser; `tests/fuel-cache.test.mjs` |
 | `tests/banana-cake.test.mjs` | `node --test tests/*.test.mjs` acceptance tests | — |
 | `tests/fuel-history.test.mjs` | Fuel history date-range, gap, and chart behavior tests | `node --test tests/*.test.mjs` |
+| `tests/fuel-cache.test.mjs` | Reads and executes `sw.js` in a VM to check data caching | `node --test tests/*.test.mjs` |
 
 ### GitHub Pages
 
@@ -39,7 +40,7 @@ the service worker can reuse one previously downloaded snapshot.
 Trip-log imports prefill the electric-share slider; the calculator uses the
 slider value if the user later adjusts it.
 
-**Mutation trigger:** changing or adding any shell JS file requires updating `SHELL` and bumping `CACHE` in `sw.js` (currently `mytools-v13`), otherwise installed PWAs keep serving the old file.
+**Mutation trigger:** changing or adding any shell JS file requires updating `SHELL` and bumping `CACHE` in `sw.js` (currently `mytools-v14`), otherwise installed PWAs keep serving the old file.
 
 ## Fuel history contracts
 
@@ -59,5 +60,5 @@ slider value if the user later adjusts it.
 - UI state under `localStorage['mytools_bananacake_v1']` now also includes `bananaState` (`fresh` | `frozen`, default `fresh`) and `vanillaType` (`essence` | `sugar`, default `sugar`). Legacy saved objects merge `DEFAULTS`, so missing fields receive defaults. Frozen state adds method guidance only and does not change calculated flour or milk; `bananaCondition` remains independent and `wet` never changes calculated flour.
 - Vanilla sugar uses 2 tsp per 1 tsp vanilla essence and about 4 g per teaspoon; it is mixed with dry ingredients and its weight is deducted from granulated sugar. Vanilla essence is mixed with wet ingredients and does not reduce granulated sugar.
 - `STANDARD_LOAF_PAN` documents an approximate 1.5 L / 23 × 13 cm pan and a ⅔ fill limit; capacity warnings use an approximate batter mass-to-volume estimate and suggest muffins for the remainder or the round pan. Loaf guidance uses the same temperature with longer bake ranges and centre-skewer/foil guidance.
-- Glass pans are unmoulded after about 10 min (metal stays 15 min), with doneness judged at the centre rather than the edges. Glass plus blueberries adds a combined warning recommending a metal pan.
+- Glass bake times add 10 min to the low end and 15 min to the high end of each numeric base range and display as one combined range with the reason; the extrapolated loaf case keeps its caution. Glass pans are unmoulded after about 10 min (metal stays 15 min), with doneness judged at the centre rather than the edges. Glass plus blueberries adds a combined warning recommending a metal pan.
 - When blueberries are selected, the consistency check says to aim for the thicker end of the target; toss berries with 1 tbsp of measured flour, fold about ⅔ in by hand at the end, and scatter the remaining ⅓ on top after pouring.

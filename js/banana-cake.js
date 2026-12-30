@@ -174,12 +174,19 @@ function calculate(options = S) {
 
   let temp = B <= 350 ? 170 : 175;
   if (options.panMaterial === 'glass') temp -= 10;
-  let time;
-  if (options.panType === 'round') time = B < 350 ? '35–45 min' : B <= 500 ? '40–50 min' : '45–55 min';
-  else if (B < 350) time = '45–55 min';
-  else if (B <= 500) time = '50–60 min';
-  else time = '55–65 min (extrapolated — check earlier and often)';
-  if (options.panMaterial === 'glass') time += ' + 10–15 min';
+  let timeRange;
+  let extrapolated = false;
+  if (options.panType === 'round') timeRange = B < 350 ? [35, 45] : B <= 500 ? [40, 50] : [45, 55];
+  else if (B < 350) timeRange = [45, 55];
+  else if (B <= 500) timeRange = [50, 60];
+  else {
+    timeRange = [55, 65];
+    extrapolated = true;
+  }
+  const extrapolatedText = extrapolated ? 'extrapolated — check earlier and often' : '';
+  const time = options.panMaterial === 'glass'
+    ? `${timeRange[0] + 10}–${timeRange[1] + 15} min (includes +10–15 min for glass${extrapolatedText ? `; ${extrapolatedText}` : ''})`
+    : `${timeRange[0]}–${timeRange[1]} min${extrapolatedText ? ` (${extrapolatedText})` : ''}`;
   return { ...recipe, warnings, moistureNote, temp, time, panType: options.panType, panMaterial: options.panMaterial };
 }
 

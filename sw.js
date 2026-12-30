@@ -3,7 +3,7 @@
  * App shell: versioned precache with background refresh. Fuel snapshot: network first.
  */
 
-const CACHE = 'mytools-v13';
+const CACHE = 'mytools-v14';
 // Worker version changes clear old caches. Shell files are refreshed in the background.
 const SHELL = ['./', './js/app.js', './js/phev.js', './js/banana-cake.js', './js/fuel-history.js', './js/csv-parser.js', './manifest.json', './icon.svg'];
 const FUEL_URL = new URL('./data/fuel-price.json', self.registration.scope);

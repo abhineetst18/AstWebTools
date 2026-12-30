@@ -78,6 +78,37 @@ test('glass cooling and doneness guidance differs from metal', () => {
   assert.ok(!metalMethod.some(step => /Cool for about 10 min in the glass pan/.test(step)));
 });
 
+test('glass bake times add to numeric ranges and metal timing stays unchanged', () => {
+  const cases = [
+    { banana: 300, panType: 'round', metal: '35–45 min', glass: '45–60 min (includes +10–15 min for glass)' },
+    { banana: 300, panType: 'loaf', metal: '45–55 min', glass: '55–70 min (includes +10–15 min for glass)' },
+    { banana: 350, panType: 'round', metal: '40–50 min', glass: '50–65 min (includes +10–15 min for glass)' },
+    { banana: 450, panType: 'round', metal: '40–50 min', glass: '50–65 min (includes +10–15 min for glass)' },
+    { banana: 450, panType: 'loaf', metal: '50–60 min', glass: '60–75 min (includes +10–15 min for glass)' },
+    { banana: 500, panType: 'loaf', metal: '50–60 min', glass: '60–75 min (includes +10–15 min for glass)' },
+    { banana: 600, panType: 'round', metal: '45–55 min', glass: '55–70 min (includes +10–15 min for glass)' },
+    {
+      banana: 600, panType: 'loaf',
+      metal: '55–65 min (extrapolated — check earlier and often)',
+      glass: '65–80 min (includes +10–15 min for glass; extrapolated — check earlier and often)',
+    },
+  ];
+
+  for (const { banana, panType, metal, glass } of cases) {
+    for (const [panMaterial, expectedTime] of [['metal', metal], ['glass', glass]]) {
+      const options = { ...WET_200, banana, panType, panMaterial, blueberries: false };
+      const recipe = calculate(options);
+      assert.equal(recipe.time, expectedTime, `${panMaterial} ${panType} at ${banana} g`);
+      const bakeStep = steps(recipe, options, true).find(step => step.startsWith('Bake at'));
+      assert.equal(bakeStep, `Bake at ${recipe.temp}°C for ${expectedTime}.`);
+    }
+
+    const metalRecipe = calculate({ ...WET_200, banana, panType, panMaterial: 'metal', blueberries: false });
+    const glassRecipe = calculate({ ...WET_200, banana, panType, panMaterial: 'glass', blueberries: false });
+    assert.equal(glassRecipe.temp, metalRecipe.temp - 10, `glass temperature stays unchanged at ${banana} g`);
+  }
+});
+
 test('glass with blueberries adds one combined warning; metal with blueberries does not', () => {
   const glassOptions = { ...WET_200, bananaCondition: 'normal', panMaterial: 'glass', blueberries: true };
   const glassWarnings = calculate(glassOptions).warnings;
