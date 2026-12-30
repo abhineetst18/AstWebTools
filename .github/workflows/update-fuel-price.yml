@@ -45,6 +45,15 @@ jobs:
             --output "$RUNNER_TEMP/goteborg-fuel-prices.html"
           python3 scripts/update_fuel_price.py "$RUNNER_TEMP/goteborg-fuel-prices.html"
 
+      - name: Upload listing HTML for diagnosis (temporary)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: goteborg-listing-html
+          path: ${{ runner.temp }}/goteborg-fuel-prices.html
+          retention-days: 7
+          if-no-files-found: warn
+
       - name: Upsert daily fuel price history
         run: |
           python3 << 'PYEOF'
