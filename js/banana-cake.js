@@ -168,6 +168,7 @@ function calculate(options = S) {
     warnings.push(`This batch is likely too large for a standard 1.5 L (${STANDARD_LOAF_PAN.dimensionsCm}) loaf pan. Fill no more than ⅔ (about ${formatQuantity(loafFillLimitMl)} ml); bake the remainder as muffins or use the round pan.`);
   }
   if (options.panMaterial === 'glass') warnings.push('Glass conducts heat more slowly than metal. A wide glass dish caused a collapsed, wet-centered cake in testing at high banana weights. Prefer metal; if using glass, expect a longer bake and check the center closely.');
+  if (options.panMaterial === 'glass' && options.blueberries) warnings.push('With blueberries, choose metal if available: slow-heating glass and berry moisture both weaken the centre and make sinking more likely.');
   if (options.bananaCondition === 'wet') warnings.push('Old / wet bananas: they release free liquid after peeling and mashing, so the batter will likely need extra flour. The calculated flour is deliberately NOT increased — add flour only at the consistency check, in small steps, until the batter is right. Observed once: a 200 g batch of old, wet bananas needed +30 g (125 → 155 g flour). That is one example, not a rule for every batch.');
   const moistureNote = `Banana moisture varies with ripeness, water content and how much liquid is released after mashing — two batches of exactly ${B} g can need different amounts of flour. The ${formatQuantity(recipe.flourG)} g flour is a conservative starting amount; the consistency check before baking decides the final amount.`;
 
@@ -182,11 +183,12 @@ function calculate(options = S) {
   return { ...recipe, warnings, moistureNote, temp, time, panType: options.panType, panMaterial: options.panMaterial };
 }
 
-function checkpointStep() {
+function checkpointStep(options = {}) {
   return 'CONSISTENCY CHECK (mandatory, before baking): target is thick and spreadable — it falls slowly from the spatula, holds its shape briefly when deposited, is not watery or runny like pancake batter, and is not so stiff it won\'t spread. '
     + 'Too runny → add 10 g flour, fold it in BY HAND with a spatula, reassess; repeat if needed, continuing in 5–10 g steps. '
     + 'Too thick → add milk 5–10 ml at a time and stop as soon as it spreads. '
-    + 'Reassess after every addition and avoid over-correcting in either direction. The final batter matters more than the calculated flour.';
+    + 'Reassess after every addition and avoid over-correcting in either direction. The final batter matters more than the calculated flour.'
+    + (options.blueberries ? ' Blueberries release juice while baking, so aim for the thicker end of the target.' : '');
 }
 
 function ingredients(recipe, options) {
@@ -225,7 +227,9 @@ function steps(recipe, options, combined) {
   const vanillaWet = vanillaType === 'essence' ? ` and ${formatTsp(recipe.vanillaEssenceTsp)} tsp vanilla essence` : '';
   const vanillaDry = vanillaType === 'sugar' ? `${formatTsp(recipe.vaniljsockerTsp)} tsp vanilla sugar, ` : '';
   const blueberryStep = options.blueberries
-    ? `Pat ${formatQuantity(options.blueberryG)} g blueberries dry, toss with 1 tbsp of the flour already measured above (not extra), then fold in gently at the very end.` : null;
+    ? `Pat ${formatQuantity(options.blueberryG)} g blueberries dry, toss with 1 tbsp of the measured flour, then fold about ⅔ of them in by hand at the very end.` : null;
+  const blueberryScatterStep = options.blueberries
+    ? 'Scatter the remaining ⅓ of the blueberries over the top after pouring into the pan; this helps keep them from sinking into the centre.' : null;
   const panGuidance = options.panType === 'loaf' ? [
     'A loaf pan is deeper and narrower; use the longer loaf bake range at the same temperature.',
     `Do not fill a standard 1.5 L (${STANDARD_LOAF_PAN.dimensionsCm}) loaf pan above ⅔; if the batch does not fit, bake the remainder as muffins or use the round pan.`,
@@ -240,6 +244,12 @@ function steps(recipe, options, combined) {
     : `Mash ${recipe.banana} g ripe peeled banana in a bowl.`;
   const frozenBakeNote = (recipe.bananaState || options.bananaState) === 'frozen'
     ? ' If the batter is still cool, it may need a few extra minutes; rely on the center skewer, not the clock.' : '';
+  const glassDonenessNote = options.panMaterial === 'glass'
+    ? ' For glass, judge doneness by the centre (96–98°C or a skewer), not by the edges — glass browns and sets the edges first while the centre lags.' : '';
+  const coolingStart = options.panMaterial === 'glass'
+    ? 'Cool for about 10 min in the glass pan, then unmould and move to a rack — glass holds heat and keeps baking the edges and bottom.'
+    : 'Cool 15 min in the pan, then move to a rack.';
+  const coolingStep = `${coolingStart} Wait 45–60 min before cutting — the crumb keeps setting as it cools. Keep uncovered while cooling; a foil tent during baking is only for top browning (it does not fix over-wet batter).`;
   const sharedStart = [
     `Preheat oven to ${recipe.temp}°C, top + bottom heat, middle rack.`, `Grease/line your ${p}.`,
     ...panGuidance, ...bananaStateStep, bananaPrepStep,
@@ -248,10 +258,11 @@ function steps(recipe, options, combined) {
   const flourFoldGuidance = 'Once flour is added, fold BY HAND with a spatula for about 15–20 strokes, stopping as soon as no dry flour streaks remain. Never use an electric mixer or whisk after adding flour: overmixing develops gluten and can over-aerate the batter, making it tough and causing it to rise then sink. An electric whisk is fine only for the wet stage before flour.';
   const restStep = 'Rest the batter 10 min, then give it 2–3 gentle folds.';
   const bakeAndFinish = [
-    ...(combined ? [`${flourFoldGuidance} ${restStep}`] : [restStep]), checkpointStep(),
-    ...(blueberryStep ? [blueberryStep] : []), 'Pour into the pan.', `Bake at ${recipe.temp}°C for ${recipe.time}.`,
-    `Keep the oven closed for the first ~2/3 of the bake time. A cake that sinks after baking was usually under-baked in the centre or over-mixed — confirm a 96–98°C centre or a clean-ish skewer. Start checking at the low end of the range. Use a skewer at the center: it should show a few moist crumbs, never wet batter; the center should spring back gently.${frozenBakeNote}`,
-    'Cool 15 min in the pan, then move to a rack. Wait 45–60 min before cutting — the crumb keeps setting as it cools. Keep uncovered while cooling; a foil tent during baking is only for top browning (it does not fix over-wet batter).',
+    ...(combined ? [`${flourFoldGuidance} ${restStep}`] : [restStep]), checkpointStep(options),
+    ...(blueberryStep ? [blueberryStep] : []), 'Pour into the pan.',
+    ...(blueberryScatterStep ? [blueberryScatterStep] : []), `Bake at ${recipe.temp}°C for ${recipe.time}.`,
+    `Keep the oven closed for the first ~2/3 of the bake time. A cake that sinks after baking was usually under-baked in the centre or over-mixed — confirm a 96–98°C centre or a clean-ish skewer. Start checking at the low end of the range. Use a skewer at the center: it should show a few moist crumbs, never wet batter; the center should spring back gently.${glassDonenessNote}${frozenBakeNote}`,
+    coolingStep,
   ];
   if (!combined) return [
     ...sharedStart, sugarStep,

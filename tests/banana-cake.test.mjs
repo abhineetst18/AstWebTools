@@ -59,6 +59,78 @@ test('acceptance: 200 g old/wet bananas + 50–60 g blueberries', async t => {
   });
 });
 
+test('glass cooling and doneness guidance differs from metal', () => {
+  const glassOptions = { ...WET_200, bananaCondition: 'normal', blueberries: false, panMaterial: 'glass' };
+  const glassMethod = steps(calculate(glassOptions), glassOptions, true);
+  const glassCooling = glassMethod.find(step => step.startsWith('Cool for about 10 min in the glass pan'));
+  const glassDoneness = glassMethod.find(step => step.startsWith('Keep the oven closed'));
+
+  assert.ok(glassCooling);
+  assert.match(glassCooling, /then unmould/);
+  assert.match(glassCooling, /glass holds heat and keeps baking the edges and bottom/);
+  assert.ok(glassDoneness);
+  assert.match(glassDoneness, /judge doneness by the centre \(96–98°C or a skewer\), not by the edges/);
+  assert.match(glassDoneness, /glass browns and sets the edges first while the centre lags/);
+
+  const metalOptions = { ...glassOptions, panMaterial: 'metal' };
+  const metalMethod = steps(calculate(metalOptions), metalOptions, true);
+  assert.ok(metalMethod.some(step => step.startsWith('Cool 15 min in the pan')));
+  assert.ok(!metalMethod.some(step => /Cool for about 10 min in the glass pan/.test(step)));
+});
+
+test('glass with blueberries adds one combined warning; metal with blueberries does not', () => {
+  const glassOptions = { ...WET_200, bananaCondition: 'normal', panMaterial: 'glass', blueberries: true };
+  const glassWarnings = calculate(glassOptions).warnings;
+  const combinedWarnings = glassWarnings.filter(warning => /With blueberries, choose metal/.test(warning));
+
+  assert.equal(combinedWarnings.length, 1);
+  assert.match(combinedWarnings[0], /slow-heating glass and berry moisture both weaken the centre/);
+  assert.match(combinedWarnings[0], /make sinking more likely/);
+  assert.ok(glassWarnings.some(warning => /Glass conducts heat more slowly than metal/.test(warning)));
+
+  const metalOptions = { ...glassOptions, panMaterial: 'metal' };
+  assert.ok(!calculate(metalOptions).warnings.some(warning => /With blueberries, choose metal/.test(warning)));
+});
+
+test('blueberry method targets thicker batter and puts the remaining third on top after pouring', () => {
+  const options = { ...WET_200, bananaCondition: 'normal', blueberries: true, blueberryG: 100 };
+
+  for (const combined of [true, false]) {
+    const method = steps(calculate(options), options, combined);
+    const check = method.find(step => step.startsWith('CONSISTENCY CHECK (mandatory, before baking)'));
+    const blueberryStep = method.find(step => step.startsWith('Pat 100 g blueberries dry'));
+    const pourIndex = method.indexOf('Pour into the pan.');
+    const scatterIndex = method.findIndex(step => step.startsWith('Scatter the remaining ⅓ of the blueberries'));
+
+    assert.match(check, /Blueberries release juice while baking, so aim for the thicker end of the target/);
+    assert.match(blueberryStep, /toss with 1 tbsp of the measured flour/);
+    assert.match(blueberryStep, /fold about ⅔ of them in by hand at the very end/);
+    assert.ok(pourIndex >= 0);
+    assert.equal(scatterIndex, pourIndex + 1, 'scatter the remaining berries immediately after pouring');
+    assert.match(method[scatterIndex], /over the top after pouring into the pan.*sinking into the centre/);
+  }
+
+  const noBlueberryOptions = { ...options, blueberries: false };
+  const noBlueberryMethod = steps(calculate(noBlueberryOptions), noBlueberryOptions, true);
+  assert.ok(!noBlueberryMethod.some(step => /Blueberries release juice while baking/.test(step)));
+});
+
+test('glass with blueberries keeps the consistency check before baking in both views', () => {
+  const options = {
+    ...WET_200, banana: 300, bananaCondition: 'normal', panMaterial: 'glass',
+    blueberries: true, blueberryG: 100, vanillaType: 'sugar',
+  };
+
+  for (const combined of [true, false]) {
+    const method = steps(calculate(options), options, combined);
+    const checkIndex = method.findIndex(step => step.startsWith('CONSISTENCY CHECK (mandatory, before baking)'));
+    const bakeIndex = method.findIndex(step => step.startsWith('Bake at'));
+
+    assert.ok(checkIndex >= 0, 'consistency check keeps its required prefix');
+    assert.ok(checkIndex < bakeIndex, 'consistency check precedes baking');
+  }
+});
+
 test('both method variants hand-fold after flour and explain the bake/sink checks', () => {
   const options = { ...WET_200, bananaCondition: 'normal', blueberries: false };
   const recipe = calculate(options);
