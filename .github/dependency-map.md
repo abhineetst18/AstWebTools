@@ -11,7 +11,7 @@ Static PWA ("My Tools"), no build step. Served as-is; `sw.js` caches the app she
 | `js/phev.js` | PHEV cost calculator | `index.html`; imports `csv-parser.js`; fetches `data/fuel-price.json` |
 | `js/csv-parser.js` | Volvo trip CSV parsing | `phev.js` |
 | `js/fuel-history.js` | Fuel price history chart; fetches `data/fuel-price-history.json`; exposes nearest-data-point and keyboard selection helpers for the chart crosshair | `index.html` (`#view-phev`), `tests/fuel-history.test.mjs` |
-| `data/fuel-price.json` | Göteborg 95 E10 snapshot; the `Publish AstWebTools` workflow (`.github/workflows/update-fuel-price.yml`) reads exact prices from the public Göteborg station listing via `scripts/update_fuel_price.py`, upserts daily history, commits both data files, and stages both in the Pages artifact. It runs on two daily schedules under the `fuel-price` concurrency group and rebases before pushing. A temporary `goteborg-listing-html` diagnostic artifact uploads the source listing (remove after the parser is rewritten). The map feed only exposes price tiers. | `phev.js` (network-first in `sw.js`) |
+| `data/fuel-price.json` | Göteborg 95 E10 snapshot; `scripts/update_fuel_price.py` fetches and parses every numbered listing page with bounded retries and a 20-page cap. It fails before writing on incomplete pagination, fewer than 50 unique listed stations, fewer than 3 fresh priced stations, or a fresh price outside 10–30 SEK/l. The workflow (`.github/workflows/update-fuel-price.yml`) upserts daily history, commits both data files, and stages both in the Pages artifact. It runs on two daily schedules under the `fuel-price` concurrency group and rebases before pushing; the temporary listing-HTML diagnostic artifact is removed. | `phev.js` (network-first in `sw.js`) |
 | `data/fuel-price-history.json` | Sorted array of unique daily `{date YYYY-MM-DD Stockholm day, median, cheapest, mostExpensive, average, stationCount}` entries; same-day entries are replaced by the latest price snapshot. | `js/fuel-history.js` (network-first in `sw.js`); `Publish AstWebTools` artifact |
 | `scripts/backfill-fuel-history.py` | Rebuilds history from the Git history of `data/fuel-price.json` (e.g. `--ref origin/main`) | CLI |
 | `js/banana-cake.js` | Banana cake formulation, recipe text, consistency check | `index.html`, tests |
@@ -41,6 +41,15 @@ Trip-log imports prefill the electric-share slider; the calculator uses the
 slider value if the user later adjusts it.
 
 **Mutation trigger:** changing or adding any shell JS file requires updating `SHELL` and bumping `CACHE` in `sw.js` (currently `mytools-v15`), otherwise installed PWAs keep serving the old file.
+
+## Fuel price snapshot contracts
+
+- The parser reads only `li.cp-row` inside `ul.cp-list`; a station key is the normalized station link/slug when present, otherwise normalized brand plus address. Reports dated today or yesterday in `Europe/Stockholm` are fresh; `0,00` and missing prices are not reports. Duplicate stations keep the newest report.
+- Existing snapshot fields remain: `median`, `cheapest`, `mostExpensive`, `average` (2 decimal places), `updatedAt` (UTC run time), `source` (`bensinpriser.nu`), and `commune` (`goteborg`). **`stationCount` now means fresh priced stations used across all fetched pages**, not all reported prices in the first page.
+- `cheapestNoMembership` is the lowest fresh St1/Ingo report; `cheapestNoMembershipInclPreem` also considers Preem. Each is `{price, brand, station (address), reportedDate}` or `null` when no eligible fresh report exists.
+- `brandStats` contains fresh priced count/min/median/max by brand. `listedStations` is the total number of unique stations seen (including rows with no current price); `pagesFetched` is the number of successfully fetched unique pagination pages; `oldestReportUsed` is the oldest fresh report date used for the summary.
+- A snapshot is written only after pagination is exhausted and all station-count, freshness-count, and price-range checks pass. The workflow removes the temporary listing HTML diagnostic upload.
+- The history upsert keeps its existing whitelist/schema: `{date, median, cheapest, mostExpensive, average, stationCount}`. Additive snapshot fields are not copied into history.
 
 ## Fuel history contracts
 
