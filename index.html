@@ -465,7 +465,8 @@
     @media (prefers-reduced-motion: reduce) {
       .fuel-history-loading.is-loading .fuel-history-skeleton { animation: none; }
     }
-    .fuel-history-chart { display: block; width: 100%; height: auto; }
+    .fuel-history-chart-host { touch-action: pan-y; }
+    .fuel-history-chart { display: block; width: 100%; height: auto; touch-action: pan-y; }
     .fuel-history-gridline { stroke: var(--border); stroke-width: 1; }
     .fuel-history-axis-text {
       fill: var(--text-dim);
@@ -485,6 +486,17 @@
       stroke-width: 2.5;
     }
     .fuel-history-point { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+    .fuel-history-crosshair-line {
+      stroke: var(--text-dim);
+      stroke-width: 1.5;
+      pointer-events: none;
+    }
+    .fuel-history-crosshair-dot {
+      fill: var(--accent);
+      stroke: var(--surface);
+      stroke-width: 2;
+      pointer-events: none;
+    }
     .fuel-history-readout {
       min-height: 20px;
       font-size: 13px;
@@ -733,7 +745,13 @@
         <div class="fuel-history-skeleton fuel-history-skeleton-chart"></div>
         <div class="fuel-history-skeleton fuel-history-skeleton-label"></div>
       </div>
-      <div id="fuel-history-chart"></div>
+      <div
+        id="fuel-history-chart"
+        class="fuel-history-chart-host"
+        role="group"
+        tabindex="0"
+        aria-label="Fuel price history chart. Use the Left and Right arrow keys to inspect dates. Home and End go to the first and last date. Escape hides the crosshair."
+      ></div>
       <p class="fuel-history-readout" id="fuel-history-readout" role="status" aria-live="polite"></p>
       <button type="button" class="btn fuel-history-retry" id="fuel-history-retry" hidden>
         Try again

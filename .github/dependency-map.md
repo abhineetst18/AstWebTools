@@ -10,12 +10,12 @@ Static PWA ("My Tools"), no build step. Served as-is; `sw.js` caches the app she
 | `js/app.js` | View routing (`VIEWS`), theme toggle | `index.html` |
 | `js/phev.js` | PHEV cost calculator | `index.html`; imports `csv-parser.js`; fetches `data/fuel-price.json` |
 | `js/csv-parser.js` | Volvo trip CSV parsing | `phev.js` |
-| `js/fuel-history.js` | Fuel price history chart; fetches `data/fuel-price-history.json` | `index.html` (`#view-phev`) |
+| `js/fuel-history.js` | Fuel price history chart; fetches `data/fuel-price-history.json`; exposes nearest-data-point and keyboard selection helpers for the chart crosshair | `index.html` (`#view-phev`), `tests/fuel-history.test.mjs` |
 | `data/fuel-price.json` | Göteborg 95 E10 snapshot; the `Publish AstWebTools` workflow (`.github/workflows/update-fuel-price.yml`) reads exact prices from the public Göteborg station listing via `scripts/update_fuel_price.py`, upserts daily history, commits both data files, and stages both in the Pages artifact. It runs on two daily schedules under the `fuel-price` concurrency group and rebases before pushing. A temporary `goteborg-listing-html` diagnostic artifact uploads the source listing (remove after the parser is rewritten). The map feed only exposes price tiers. | `phev.js` (network-first in `sw.js`) |
 | `data/fuel-price-history.json` | Sorted array of unique daily `{date YYYY-MM-DD Stockholm day, median, cheapest, mostExpensive, average, stationCount}` entries; same-day entries are replaced by the latest price snapshot. | `js/fuel-history.js` (network-first in `sw.js`); `Publish AstWebTools` artifact |
 | `scripts/backfill-fuel-history.py` | Rebuilds history from the Git history of `data/fuel-price.json` (e.g. `--ref origin/main`) | CLI |
 | `js/banana-cake.js` | Banana cake formulation, recipe text, consistency check | `index.html`, tests |
-| `sw.js` | Cache-first app shell (`mytools-v14`, `SHELL`); network-first `/data/` with cached fallback | browser; `tests/fuel-cache.test.mjs` |
+| `sw.js` | Cache-first app shell (`mytools-v15`, `SHELL`); network-first `/data/` with cached fallback | browser; `tests/fuel-cache.test.mjs` |
 | `tests/banana-cake.test.mjs` | `node --test tests/*.test.mjs` acceptance tests | — |
 | `tests/fuel-history.test.mjs` | Fuel history date-range, gap, and chart behavior tests | `node --test tests/*.test.mjs` |
 | `tests/fuel-cache.test.mjs` | Reads and executes `sw.js` in a VM to check data caching | `node --test tests/*.test.mjs` |
@@ -40,12 +40,13 @@ the service worker can reuse one previously downloaded snapshot.
 Trip-log imports prefill the electric-share slider; the calculator uses the
 slider value if the user later adjusts it.
 
-**Mutation trigger:** changing or adding any shell JS file requires updating `SHELL` and bumping `CACHE` in `sw.js` (currently `mytools-v14`), otherwise installed PWAs keep serving the old file.
+**Mutation trigger:** changing or adding any shell JS file requires updating `SHELL` and bumping `CACHE` in `sw.js` (currently `mytools-v15`), otherwise installed PWAs keep serving the old file.
 
 ## Fuel history contracts
 
 - Week is the trailing 7 Stockholm calendar days inclusive; Month is the trailing 30 Stockholm calendar days inclusive; All has no date bounds; Custom validates ISO dates and requires `from <= to`.
 - Missing calendar days break the median line; no line is drawn across gaps.
+- The interactive chart starts on the latest day in the active range and uses a vertical crosshair plus median dot to inspect the nearest day with data; sparse-date gaps are skipped. The readout announces ISO date, exact median, and cheapest–most expensive range in kr/l via `#fuel-history-readout`. Mouse hover and pointer/touch drag or tap update the selection; desktop pointer leave and Escape hide the crosshair, while touch keeps the last tapped day. The focusable chart supports Left/Right by data point and Home/End; range changes preserve a selected day when present, otherwise reset to the latest day, and resize keeps the selected day.
 - The range selection is written to `localStorage` under `mytools_fuelhistory_v1`, but each page open defaults the active preset to Week (saved presets are ignored); previously saved custom `from`/`to` dates are retained for reuse.
 - The history JSON schema is consumed by `js/fuel-history.js`; changing `data/fuel-price-history.json` without updating that module breaks the consumer.
 

@@ -140,6 +140,37 @@ export function splitContiguousSegments(points) {
   return segments;
 }
 
+export function findNearestPointIndex(points, x) {
+  if (!Array.isArray(points) || !Number.isFinite(x)) return -1;
+
+  let nearestIndex = -1;
+  let nearestDistance = Infinity;
+  for (let index = 0; index < points.length; index += 1) {
+    const pointX = points[index]?.x;
+    if (!Number.isFinite(pointX)) continue;
+    const distance = Math.abs(pointX - x);
+    if (distance < nearestDistance) {
+      nearestIndex = index;
+      nearestDistance = distance;
+    }
+  }
+  return nearestIndex;
+}
+
+export function stepSelectionIndex(currentIndex, key, pointCount) {
+  if (!Number.isInteger(pointCount) || pointCount < 1) return null;
+  const index = Number.isInteger(currentIndex) && currentIndex >= 0 && currentIndex < pointCount
+    ? currentIndex : pointCount - 1;
+
+  switch (key) {
+    case 'ArrowLeft': return Math.max(0, index - 1);
+    case 'ArrowRight': return Math.min(pointCount - 1, index + 1);
+    case 'Home': return 0;
+    case 'End': return pointCount - 1;
+    default: return null;
+  }
+}
+
 function ordinalToDate(ordinal) {
   return new Date(ordinal * DAY_MS).toISOString().slice(0, 10);
 }
@@ -222,6 +253,18 @@ function formatPrice(value) {
   return value.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+function formatReadoutPrice(value) {
+  return Number.isFinite(value) ? `${value.toFixed(2)} kr/l` : 'unavailable';
+}
+
+function formatPointReadout(point) {
+  const range = Number.isFinite(point.cheapest) && Number.isFinite(point.mostExpensive)
+    ? `${point.cheapest.toFixed(2)}–${point.mostExpensive.toFixed(2)} kr/l`
+    : 'unavailable';
+  return `${point.date} · Median ${formatReadoutPrice(point.median)} · `
+    + `Cheapest–most expensive ${range}.`;
+}
+
 function formatDateLabel(value) {
   return new Intl.DateTimeFormat('sv-SE', {
     day: 'numeric',
@@ -237,7 +280,21 @@ function svgElement(name, attributes = {}, text = null) {
   return element;
 }
 
-function renderChart(chartHost, readout, entries, chartOptions) {
+function updateCrosshair(chart, index, visible) {
+  if (!chart) return;
+  const point = chart.layout.points[index];
+  const visibility = visible && point ? 'visible' : 'hidden';
+  chart.crosshairLine.setAttribute('visibility', visibility);
+  chart.crosshairDot.setAttribute('visibility', visibility);
+  if (visibility === 'hidden') return;
+
+  chart.crosshairLine.setAttribute('x1', point.x);
+  chart.crosshairLine.setAttribute('x2', point.x);
+  chart.crosshairDot.setAttribute('cx', point.x);
+  chart.crosshairDot.setAttribute('cy', point.y);
+}
+
+function renderChart(chartHost, entries, chartOptions) {
   const layout = scalePricePoints(entries, chartOptions);
   const prices = layout.points.map(point => point.median);
   const first = layout.points[0];
@@ -313,24 +370,25 @@ function renderChart(chartHost, readout, entries, chartOptions) {
     svg.append(circle);
   }
 
-  const showNearestPoint = event => {
-    const bounds = svg.getBoundingClientRect();
-    if (!bounds.width) return;
-    const pointerX = ((event.clientX - bounds.left) / bounds.width) * layout.width;
-    let nearest = layout.points[0];
-    for (const point of layout.points) {
-      if (Math.abs(point.x - pointerX) < Math.abs(nearest.x - pointerX)) nearest = point;
-    }
-    readout.textContent = `${nearest.date} · ${formatPrice(nearest.median)} SEK/l median`;
-  };
-  svg.addEventListener('pointermove', event => {
-    if (event.pointerType === 'mouse') showNearestPoint(event);
+  const crosshairLine = svgElement('line', {
+    x1: first.x,
+    x2: first.x,
+    y1: layout.plot.top,
+    y2: layout.plot.bottom,
+    class: 'fuel-history-crosshair-line',
+    visibility: 'hidden',
   });
-  svg.addEventListener('pointerdown', showNearestPoint);
+  const crosshairDot = svgElement('circle', {
+    cx: first.x,
+    cy: first.y,
+    r: 4,
+    class: 'fuel-history-crosshair-dot',
+    visibility: 'hidden',
+  });
+  svg.append(crosshairLine, crosshairDot);
 
   chartHost.replaceChildren(svg);
-  readout.textContent = `Latest: ${last.date} · ${formatPrice(last.median)} SEK/l median. `
-    + 'Hover over or tap the chart to inspect a date.';
+  return { layout, svg, crosshairLine, crosshairDot };
 }
 
 function readSavedSelection() {
@@ -373,9 +431,28 @@ export function initFuelHistory(doc = globalThis.document) {
     loaded: false,
     failed: false,
     renderedWidth: null,
+    selectedDate: null,
+    crosshairVisible: true,
+    chart: null,
+    activePointerId: null,
+    lastPointerType: null,
   };
   fromInput.value = state.selection.from;
   toInput.value = state.selection.to;
+
+  const selectPoint = (index, visible = true) => {
+    const point = state.chart?.layout.points[index];
+    if (!point) return;
+    state.selectedDate = point.date;
+    state.crosshairVisible = visible;
+    updateCrosshair(state.chart, index, visible);
+    readout.textContent = formatPointReadout(point);
+  };
+
+  const hideCrosshair = () => {
+    state.crosshairVisible = false;
+    updateCrosshair(state.chart, -1, false);
+  };
 
   const updateControls = () => {
     for (const button of rangeButtons) {
@@ -390,6 +467,7 @@ export function initFuelHistory(doc = globalThis.document) {
     if (state.selection.preset === 'custom') {
       const validation = validateCustomRange(state.selection.from, state.selection.to);
       if (!validation.valid) {
+        state.chart = null;
         chartHost.replaceChildren();
         readout.textContent = '';
         message.textContent = validation.error;
@@ -397,6 +475,9 @@ export function initFuelHistory(doc = globalThis.document) {
       }
     }
     if (!state.history.length) {
+      state.chart = null;
+      state.selectedDate = null;
+      state.crosshairVisible = true;
       chartHost.replaceChildren();
       readout.textContent = '';
       message.textContent = 'No valid fuel-price history is available yet.';
@@ -405,6 +486,9 @@ export function initFuelHistory(doc = globalThis.document) {
 
     const points = filterHistoryByRange(state.history, state.selection);
     if (!points.length) {
+      state.chart = null;
+      state.selectedDate = null;
+      state.crosshairVisible = true;
       chartHost.replaceChildren();
       readout.textContent = '';
       message.textContent = 'No prices are recorded in this date range. Try a wider range.';
@@ -415,13 +499,73 @@ export function initFuelHistory(doc = globalThis.document) {
     const chartOptions = getResponsiveChartOptions(chartHost.getBoundingClientRect().width);
     if (!chartOptions) {
       state.renderedWidth = null;
+      state.chart = null;
       chartHost.replaceChildren();
       readout.textContent = '';
       return;
     }
     state.renderedWidth = chartOptions.width;
-    renderChart(chartHost, readout, points, chartOptions);
+    let selectedIndex = points.findIndex(point => point.date === state.selectedDate);
+    if (selectedIndex < 0) {
+      selectedIndex = points.length - 1;
+      state.selectedDate = points[selectedIndex].date;
+      state.crosshairVisible = true;
+    }
+    state.chart = renderChart(chartHost, points, chartOptions);
+    selectPoint(selectedIndex, state.crosshairVisible);
   };
+
+  const selectNearestPoint = event => {
+    const chart = state.chart;
+    const bounds = chart?.svg.getBoundingClientRect();
+    if (!chart || !bounds?.width) return;
+    const pointerX = ((event.clientX - bounds.left) / bounds.width) * chart.layout.width;
+    const index = findNearestPointIndex(chart.layout.points, pointerX);
+    if (index >= 0) selectPoint(index);
+  };
+
+  chartHost.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' || event.pointerType === 'pen'
+      || (event.pointerType === 'touch' && event.pointerId === state.activePointerId)) {
+      state.lastPointerType = event.pointerType;
+      selectNearestPoint(event);
+    }
+  });
+  chartHost.addEventListener('pointerdown', event => {
+    state.lastPointerType = event.pointerType;
+    if (event.pointerType === 'touch') {
+      state.activePointerId = event.pointerId;
+      try {
+        chartHost.setPointerCapture(event.pointerId);
+      } catch (_) {
+        // Synthetic pointer events may not have an active browser pointer.
+      }
+    }
+    selectNearestPoint(event);
+  });
+  const finishPointer = event => {
+    if (state.activePointerId === event.pointerId) state.activePointerId = null;
+    state.lastPointerType = event.pointerType || state.lastPointerType;
+  };
+  chartHost.addEventListener('pointerup', finishPointer);
+  chartHost.addEventListener('pointercancel', finishPointer);
+  chartHost.addEventListener('pointerleave', event => {
+    const pointerType = event.pointerType || state.lastPointerType;
+    if (pointerType !== 'touch') hideCrosshair();
+  });
+  chartHost.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      hideCrosshair();
+      return;
+    }
+    const points = state.chart?.layout.points ?? [];
+    const currentIndex = points.findIndex(point => point.date === state.selectedDate);
+    const nextIndex = stepSelectionIndex(currentIndex, event.key, points.length);
+    if (nextIndex === null) return;
+    event.preventDefault();
+    selectPoint(nextIndex);
+  });
 
   const choosePreset = preset => {
     if (preset === 'custom') {

@@ -4,12 +4,14 @@ import {
   addCalendarDays,
   differenceInCalendarDays,
   filterHistoryByRange,
+  findNearestPointIndex,
   getResponsiveChartOptions,
   getStockholmDate,
   loadSelection,
   resolveDateRange,
   scalePricePoints,
   splitContiguousSegments,
+  stepSelectionIndex,
   validateCustomRange,
 } from '../js/fuel-history.js';
 
@@ -113,6 +115,28 @@ test('missing calendar days keep proportional spacing and split the median line'
     splitContiguousSegments(scaled.points).map(segment => segment.map(point => point.date)),
     [['2026-03-28'], ['2026-03-30', '2026-03-31']],
   );
+});
+
+test('nearest-point lookup skips gaps and chooses the closest available day', () => {
+  const points = [{ x: 10 }, null, { x: 30 }, { x: Number.NaN }, { x: 50 }];
+  assert.equal(findNearestPointIndex(points, 27), 2);
+  assert.equal(findNearestPointIndex(points, 40), 2, 'an exact tie keeps the earlier point');
+  assert.equal(findNearestPointIndex(points, -5), 0);
+  assert.equal(findNearestPointIndex(points, 70), 4);
+  assert.equal(findNearestPointIndex([], 10), -1);
+  assert.equal(findNearestPointIndex(points, Number.NaN), -1);
+  assert.equal(findNearestPointIndex([{ x: '30' }], 30), -1);
+});
+
+test('keyboard selection steps by data point and clamps Home, End, and arrow boundaries', () => {
+  assert.equal(stepSelectionIndex(2, 'ArrowLeft', 5), 1);
+  assert.equal(stepSelectionIndex(2, 'ArrowRight', 5), 3);
+  assert.equal(stepSelectionIndex(0, 'ArrowLeft', 5), 0);
+  assert.equal(stepSelectionIndex(4, 'ArrowRight', 5), 4);
+  assert.equal(stepSelectionIndex(2, 'Home', 5), 0);
+  assert.equal(stepSelectionIndex(2, 'End', 5), 4);
+  assert.equal(stepSelectionIndex(2, 'Enter', 5), null);
+  assert.equal(stepSelectionIndex(0, 'ArrowRight', 0), null);
 });
 
 test('one-point ranges receive finite centered scaling', () => {
