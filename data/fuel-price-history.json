@@ -1329,10 +1329,10 @@
   },
   {
     "date": "2026-12-31",
-    "median": 17.94,
-    "cheapest": 17.77,
+    "median": 17.77,
+    "cheapest": 17.71,
     "mostExpensive": 17.94,
-    "average": 17.92,
+    "average": 17.83,
     "stationCount": 14
   }
 ]
